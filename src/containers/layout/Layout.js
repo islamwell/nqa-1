@@ -9,8 +9,9 @@ import HomeHero from "../home/HomeHero";
 
 export default function Layout({ children }) {
     const { pathname } = useLocation();
-    const showCategorySlider = pathname !== "/settings";
     const isHome = pathname === "/" || pathname === "/item";
+    // Home shows the featured-lecture hero (with its own Categories menu) instead of the slider.
+    const showCategorySlider = pathname !== "/settings" && !isHome;
 
     return (
         <div>

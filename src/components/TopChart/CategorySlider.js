@@ -8,6 +8,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
 import categoryStructure from "../../data/category-strcture";
+import { featuredLectures } from "../../data/featured-lectures";
 import { getCategoryPathByNames } from "../../db/services";
 import { useHistory, useLocation } from "react-router-dom";
 import { navigateToCategory } from "../../helpers/navigateToCategory";
@@ -211,15 +212,7 @@ export default function CategorySlider({ data, getMore }) {
   const [hoveredArrow, setHoveredArrow] = useState(null);
   const [currentSpeed, setCurrentSpeed] = useState(2000);
 
-  const mockLectures = [
-    { id: 'mock-1', name: "Quran is My Life", image: "/images/lectures/sunrise_lecture_1780557206616.png", isLecture: true, link: "https://nqapp.nurulquran.com/audios/Short-Series/Quran-Ki-Kirnain/01-Quran-is-my-Life-Edited-complete-Lec.mp3", categoryId: 613 },
-    { id: 'mock-2', name: "Sura Fatiha", image: "/images/lectures/clouds_lecture_1780557218371.png", isLecture: true, link: "https://nqapp.nurulquran.com/audios/Short-Series/Quran-Ki-Kirnain/02-Fatiha-QKK-2017-Shukr-kasy-May-24-2017.mp3", categoryId: 614 },
-    { id: 'mock-3', name: "Sura Al-Baqarah 1-20", image: "/images/lectures/sunset_lecture_1780557229208.png", isLecture: true, link: "https://nqapp.nurulquran.com/audios/Short-Series/Quran-Ki-Kirnain/04-Baqrah-1-20-Prt1-QKK-2017-May-25-2017.mp3", categoryId: 616 },
-    { id: 'mock-4', name: "Sura Luqman 12-19", image: "/images/lectures/nature_forest_lecture_1780557240864.png", isLecture: true, link: "https://nqapp.nurulquran.com/audios/Short-Series/Quran-Ki-Kirnain/29-Luqman-12-19-Prt1-QKK-nice-for-CD.mp3", categoryId: 725 },
-    { id: 'mock-5', name: "Sura Luqman 12-24", image: "/images/lectures/nature_waterfall_1780557254460.png", isLecture: true, link: "https://nqapp.nurulquran.com/audios/Short-Series/Quran-Ki-Kirnain/30-Luqman-12-19-Prt2-QKK-nice-for-CD.mp3", categoryId: 725 },
-    { id: 'mock-6', name: "Sura Rum 20-27", image: "/images/lectures/nature_stars_1780557265043.png", isLecture: true, link: "https://nqapp.nurulquran.com/audios/Short-Series/Quran-Ki-Kirnain/31-Rum-20-27-Prt1-QKK-nice-for-CD-August7-17.mp3", categoryId: 726 },
-  ];
-  const sliderItems = [...mockLectures, ...categoryStructure];
+  const sliderItems = [...featuredLectures, ...categoryStructure];
 
   const handleManualInteraction = () => {
     if (sliderRef && sliderRef.current && sliderRef.current.slickPause) {
